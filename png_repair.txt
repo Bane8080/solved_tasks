@@ -1,0 +1,5 @@
+# Пропускаем первые 16 байт с помощью tail,если есть мусорные 
+tail -c +17 cor.png > temp.png
+# Добавляем сигнатуру
+printf "\x89PNG\r\n\x1a\n" > fixed.png
+cat temp.png >> fixed.png
